@@ -5,7 +5,6 @@ import { PersistGate } from 'redux-persist/integration/react';
 import Navigation from '@navigation';
 import { persistor, store } from '@store';
 import { AnimatedBootSplash } from './src/services/AnimatedBootSplash';
-
 const App = () => {
   const [visible, setVisible] = useState(true);
 
@@ -20,7 +19,13 @@ const App = () => {
   }, []);
   return (
     <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
+      <PersistGate
+        loading={null}
+        persistor={persistor}
+        onBeforeLift={() => {
+          // hide AFTER redux state is restored
+        }}
+      >
         {visible && (
           <AnimatedBootSplash
             onAnimationEnd={() => {
@@ -29,6 +34,7 @@ const App = () => {
           />
         )}
         <Navigation />
+        //by default setup to Home screen
       </PersistGate>
     </Provider>
   );

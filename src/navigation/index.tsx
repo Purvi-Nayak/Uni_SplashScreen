@@ -28,7 +28,7 @@ const Navigation = () => {
         <GestureHandlerRootView style={wrapperStyles}>
           <BottomSheetModalProvider>
             <AutocompleteDropdownContextProvider>
-              {!isOnboarding ? <AuthNavigator /> : <AppNavigator />}
+              <AppNavigator />
             </AutocompleteDropdownContextProvider>
           </BottomSheetModalProvider>
         </GestureHandlerRootView>
